@@ -16,6 +16,7 @@
 
 **Running celeri**
 * [[Workflow for resolution tests]]
+* [[MCMC]]
 
 **Analyzing results**
 * [[Results overview]]

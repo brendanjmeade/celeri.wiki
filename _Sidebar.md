@@ -1,7 +1,6 @@
 **Introduction**
 * [[What is celeri?]]
 * [[Basics]]
-* [[Installation]]
 * [[Example notebooks]]
 
 **Constructing inputs**
@@ -15,7 +14,7 @@
 * [[Meshing subsets of segments]]
 * [[Fixing meshes]]
 
-**[[Running celeri]]**
+**Running celeri**
 * [[Workflow for resolution tests]]
 
 **Analyzing results**

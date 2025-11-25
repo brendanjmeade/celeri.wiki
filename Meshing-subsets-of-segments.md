@@ -21,14 +21,16 @@ In addition to generating the meshes, the ribbon meshing routine updates several
   - Case I: One mesh length scale given, `celeri-segmesh <config.json> -el 2` specifies 2 km mesh spacing target across entire mesh.
   - Case I: Two mesh length scales given, `celeri-segmesh <config.json> -el 2 8` specifies 2 km mesh spacing target across at the top of the mesh and 8 km mesh spacing target at the bottom of the mesh.
 3. This produces (and will overwrite) updated model files:
-  - Creates `*_segmesh.csv`: Updated segment file with mesh flags set
-  - Creates `*_segmesh.json`: Updated config file referencing new meshes
-  - Creates `*mesh_params_segmesh.json`: Mesh parameter file
-  - Creates `.msh` files in your mesh directory
+  - Creates `<*_segmesh.csv>`: Updated segment file with mesh flags set
+  - Creates `<*_segmesh.json>`: Updated config file referencing new meshes
+  - Creates `<*mesh_params_segmesh.json>`: Mesh parameter file
+  - Creates `<*.msh>` files in your mesh directory
 
 ## Creating "Base of elastic layer" (BEL) meshes
 1. Create a `<polygon.csv>` file with lon and lat coordinates of an approximate geographic polygon representing the BEL region.
 2. Run `python create_bel_mesh_from_poly.py <polygon.csv> <buffer> <depth> <mesh spacing>`
    - `<buffer>`: Length scale (approximate km) to create a smooth outer buffer of the initial polygon using shapely
-   - `<depth>`: Depth of BEL (km).  Should be a positive number but is converted to negative when writing the output `.msh` file.
+   - `<depth>`: Depth of BEL (km).  Should be a positive number, but is converted to negative when writing the output `.msh` file.
    - `<mesh spacing>`: Approximate spacing of mesh elements (approximate km)
+3. BEL mesh parameters must then be manually appended to a `<mesh.json>` file.
+

@@ -2,7 +2,7 @@
 
 `"atol"`: float, Primary tolerance for H-matrix solve
 
-`"base_runs_folder"`: string, path to folder holding celeri runs
+`"base_runs_folder"`: string, path to folder holding `celeri` runs
 
 `"block_constraint_weight"`: float, weight for a priori block rotation constraints
 
@@ -157,3 +157,10 @@
 `"tvr_lambda"`: float, Total Variational Regularization parameter (unused). *Flagged as unexpected after refactor*
 
 `"unit_sigmas"`: int, Flag for forcing all data uncertainties to 1 (0 | 1)
+
+`"force_recompute"`: bool, Force recomputation of all elastic operators, ignoring any which might be cached
+
+`"mcmc-tune"`: int, Number of warmup iterations for the MCMC sampler
+
+`"mcmc-draws"`: int, Number of draws to sample with MCMC
+ 

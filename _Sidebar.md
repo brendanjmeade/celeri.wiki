@@ -6,7 +6,8 @@
 **Constructing inputs**
 * [[Input overview]]
 * [[Using celeri_ui]]
-* [[segment files]]
+* [[Segment files]]
+* [[Station files]]
 * [[config file field definitions]]
 * [[Mesh parameter descriptions]]
 * [[Geodetic data files]]

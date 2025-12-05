@@ -1,4 +1,4 @@
-`station.csv` should contain the following columns.
+A station `.csv` file must contain the following columns.
 
 `name`: The name of the station
 

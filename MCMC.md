@@ -161,9 +161,6 @@ v_\text{e,fault}(s) \approx \sum_{i=1}^n \beta_i \, u_i(s),
 \quad \beta_i \sim \mathcal{N}(0, \lambda_i).
 $$
 
-Bounds (if any) are again imposed via softplus or sigmoid transforms, and the
-slip field is mapped linearly to station velocities.
-
 Which formulation is used is configured in the model setup, and can differ by
 fault or dip/strike component if desired.
 
@@ -171,7 +168,7 @@ fault or dip/strike component if desired.
 
 #### Bounded transform for constraints
 
-Physically, coupling ratios should fall within plausible limits, e.g.
+Physically, coupling ratios (or elastic slips) should fall within plausible limits, e.g.
 
 $$
 0 \leq c(s) \leq 1,

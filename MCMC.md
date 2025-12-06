@@ -1,3 +1,5 @@
+## The Probabilistic Model
+
 In addition to the point estimates afforded by optimization, `celeri` also provides uncertainty 
 quantification via Markov Chain Monte Carlo (MCMC), which returns samples from a posterior probability 
 distribution over the parameters of interest, governed by a probabilistic model. In this model, parameters 
@@ -132,23 +134,6 @@ with coefficients $\alpha_i \sim \mathcal{N}(0, \lambda_i)$.
 This reduces the high-dimensional GP to a low-dimensional expansion that still
 captures smooth variation.
 
-#### Bounded transform for constraints
-
-Physically, coupling ratios should fall within plausible limits, e.g.
-
-$$
-0 \leq c(s) \leq 1,
-$$
-
-or some more general $(\ell, u)$ bounds.
-
-Since the MCMC sampler requires an unconstrained and differentiable probability density, we use smooth transforms of $c(s)$ to enforce these bounds. The way this works is that instead of sampling values of the parameter $c(s)$, we sample from a transformed parameter, and apply the inverse transformation when doing prediction. We use a logistic (sigmoid) if both lower and upper bounds are finite, and a softplus if only a single bound is given. So for instance,
-
-$$
-c(s) = \text{expit}(c_\text{unc}(s)) (u - \ell) + \ell,
-$$
-
-where $c_\text{unc}$ is the parameter we infer over, before being transformed to the estimated coupling ratio.
 
 #### Resulting elastic slip and station velocities
 
@@ -181,6 +166,29 @@ slip field is mapped linearly to station velocities.
 
 Which formulation is used is configured in the model setup, and can differ by
 fault or dip/strike component if desired.
+
+## Constraints and Regularization
+
+#### Bounded transform for constraints
+
+Physically, coupling ratios should fall within plausible limits, e.g.
+
+$$
+0 \leq c(s) \leq 1,
+$$
+
+or some more general $(\ell, u)$ bounds.
+
+Since the MCMC sampler requires an unconstrained and differentiable probability density, we use smooth transforms of $c(s)$ to enforce these bounds. The way this works is that instead of sampling values of the parameter $c(s)$, we sample from a transformed parameter, and apply the inverse transformation when doing prediction. We use a logistic (sigmoid) if both lower and upper bounds are finite, and a softplus if only a single bound is given. So for instance,
+
+$$
+c(s) = \text{expit}(c_\text{unc}(s)) (u - \ell) + \ell,
+$$
+
+where $c_\text{unc}$ is the parameter we infer over, before being transformed to the estimated coupling ratio.
+
+#### Regularization
+In addition to the "hard" constraints imposed on the coupling field, we'd also like to be able to impose "soft" regularization on some parameters $\theta_c$ as in the SQP formulation. In a probabilistic model, this can be done by expanding the likelihood function $p(x|\theta)$ to $p(x|\theta) \cdot f(\theta_c)$, where $f$ is, for instance, a probability density centered around the value towards which $\theta_c$ is regularized. In other words, we expose a latent parameter to the output of the forward model, treating it as a member of $x$ to penalize values outside an acceptable range.
 
 ## Likelihood and Posterior
 The complete likelihood is

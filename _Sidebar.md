@@ -8,7 +8,7 @@
 * [[Using celeri_ui]]
 * [[Segment files]]
 * [[Station files]]
-* [[config file field definitions]]
+* [[Config file]]
 * [[Mesh parameter descriptions]]
 * [[Geodetic data files]]
 * [[Triangular elements]]

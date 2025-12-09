@@ -191,7 +191,7 @@ $$
 1 - \Phi(\frac{l-s}{\sigma}),
 $$
 
-and vice versa for an upper bound.
+and vice versa for an upper bound, degrading rapidly (as governed by $\sigma$) as the slip rate moves further from the interval.
 
 ## Likelihood and Posterior
 The complete likelihood is

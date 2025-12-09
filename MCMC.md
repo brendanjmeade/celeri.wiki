@@ -189,7 +189,9 @@ In addition to the "hard" constraints imposed on the coupling field, we'd also l
 
 $$
 1 - \Phi(\frac{l-s}{\sigma}),
-$$ and vice versa for an upper bound.
+$$
+
+and vice versa for an upper bound.
 
 ## Likelihood and Posterior
 The complete likelihood is

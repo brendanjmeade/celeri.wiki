@@ -193,6 +193,8 @@ $$
 
 and vice versa for an upper bound, degrading rapidly (as governed by $\sigma$) as the slip rate moves further from the interval.
 
+To all other slip rates without observation-based credible intervals, we impose a student's t likelihood with $\nu=5$ to regularize towards 0.
+
 ## Likelihood and Posterior
 The complete likelihood is
 

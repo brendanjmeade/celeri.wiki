@@ -129,9 +129,7 @@ $$
 c(s) \approx \sum_{i=1}^n \alpha_i u_i(s),
 $$
 
-with coefficients $\alpha_i \sim \mathcal{N}(0, \lambda_i)$.
-
-This reduces the high-dimensional GP to a low-dimensional expansion that still
+with coefficients $\alpha_i \sim \mathcal{N}(0, \lambda_i)$, where $u_i$ are the eigenfunctions defined on the mesh. The coefficients $\alpha_i$ are the parameters in the model. This reduces the high-dimensional GP to a low-dimensional expansion that still
 captures smooth variation.
 
 

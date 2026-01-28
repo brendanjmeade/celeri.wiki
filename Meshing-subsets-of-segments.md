@@ -26,6 +26,22 @@ In addition to generating the meshes, the ribbon meshing routine updates several
   - Creates `<*mesh_params_segmesh.json>`: Mesh parameter file
   - Creates `<*.msh>` files in your mesh directory
 
+
+## Batch setting of mesh parameters
+After `segmesh.py`  has been run, set the mesh parameters using `apply_mesh_params.py`.  For example:
+
+```bash
+python apply_mesh_params.py ./data/mesh/mesh_params_0004_template_shallow.json ./data/mesh/wna_mesh_004_segmesh_to_template.json --start_idx 1 --alt_template ./data/mesh/mesh_params_0004_template_steep.json --dip_threshold 75
+```
+
+Parameters will be applied to all meshes after the first one (`--start_idx 1`) found in the file `./data/mesh/wna_mesh_004_segmesh_to_template.json`.  
+
+- If the average mesh dip is shallower than `--dip_threshold 75`, parameters from `./data/mesh/mesh_params_0004_template_shallow.json` will be set.
+- If the average mesh dip is steeper than `--dip_threshold 75,` parameters from `./data/mesh/mesh_params_0004_template_steep.json` will be set.
+- A new mesh parameters file named `./data/mesh/wna_mesh_004_segmesh_to_template_templated.json` will be created.
+
+
+
 ## Creating "Base of elastic layer" (BEL) meshes
 1. Create a `<polygon.csv>` file with lon and lat coordinates of an approximate geographic polygon representing the BEL region.
 2. Run `python create_bel_mesh_from_poly.py <polygon.csv> <buffer> <depth> <mesh spacing>`

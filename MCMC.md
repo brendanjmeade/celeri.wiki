@@ -84,7 +84,7 @@ On meshed fault segments, we want to model how much of the kinematically
 expected slip rate (from rigid block rotations) is actually accommodated
 elastically at the fault.
 
-#### Coupling field as a Gaussian process
+#### Coupling field as a Gaussian Process (GP)
 
 Define the *coupling ratio field*
 
@@ -134,8 +134,7 @@ $$
 c(s) \approx \sum_{i=1}^n \alpha_i u_i(s),
 $$
 
-with coefficients $\alpha_i \sim \mathcal{N}(0, \lambda_i)$, where $u_i$ are the eigenfunctions defined on the mesh. The coefficients $\alpha_i$ are the parameters in the model. This reduces the high-dimensional GP to a low-dimensional expansion that still
-captures smooth variation.
+with coefficients $\alpha_i \sim \mathcal{N}(0, \lambda_i)$, where $u_i$ are the eigenfunctions defined on the mesh. The value of $n$ can be set separately for strike-slip and dip-slip by the user on a mesh-by-mesh basis. The coefficients $\alpha_i$ are the parameters in the model. This reduces the high-dimensional GP to a low-dimensional expansion (also still a GP) that captures the bulk of the smooth variation.
 
 
 #### Resulting elastic slip and station velocities

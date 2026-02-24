@@ -86,6 +86,8 @@ elastically at the fault.
 
 #### Coupling field as a Gaussian Process (GP)
 
+A Gaussian Process is a stochastic process from which any finite collection of random variables drawn is distributed as a multivariate normal. Read more [here](https://gaussianprocess.org/gpml/chapters/RW.pdf).
+
 Define the *coupling ratio field*
 
 $$

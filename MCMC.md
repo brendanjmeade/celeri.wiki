@@ -110,8 +110,7 @@ $$
 C_{5/2}(d)=\sigma^2\left(1+\frac{\sqrt{5}d}{\rho}+\frac{5d^2}{3\rho^2}\right)\exp\left(-\frac{\sqrt{5}d}{\rho}\right)
 $$
 
-These hyperparameters are currently fixed, and configured the
-same way as in the SQP solver.
+for lengthscale $\rho$ and variance $\sigma^2$. The full covariance matrix $K$ is defined such that $K_{ij}=C_{5/2}(d(i,j))$ where $d$ is the Euclidean distance between the centroids of triangles $i$ and $j$.
 
 We use separate GPs for each fault. At each fault, we compute one GP for the
 strike-slip component and one for the dip-slip component, and assume
@@ -119,9 +118,9 @@ independence between them.
 
 #### Eigen-expansion (Karhunen–Loève truncation)
 
-In practice, the GP covariance matrix $K \in \mathbb{R}^{M \times M}$ is
-computed on the mesh nodes ($M$ = number of fault DOFs). But to avoid very
-high-dimensional inference, we use a low-rank approximation of $K$. We perform an
+The GP covariance matrix $K \in \mathbb{R}^{M \times M}$ is
+computed on the mesh nodes ($M$ = number of fault DOFs). But with $\mathcal{O}(10^2)$ meshes each with $\mathcal{O}(10^3)$ triangular elements leads to an infeasible number of parameters ($\mathcal{O}(10^8)$) to estimate. To avoid this very
+high-dimensional inference, we use low-rank approximations of the covariance kernels $K$ of each mesh. To do this, we perform an
 eigen-decomposition
 
 $$

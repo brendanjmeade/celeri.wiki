@@ -103,8 +103,14 @@ $$
 c(s) \sim \mathcal{GP}(0, K(s, s')),
 $$
 
-with a squared-exponential kernel and constant variance and length scale
-hyperparameters. Those hyperparameters are currently fixed, and configured the
+with a Matérn covariance kernel with $\nu=5/2$ and constant variance and length scale
+hyperparameters. The Matérn-5/2 covariance between two triangle elements at distance $d$ is
+ 
+$$
+C_{5/2}(d)=\sigma^2\left(1+\frac{\sqrt{5}d}{\rho}+\frac{5d^2}{3\rho^2}\right)\exp\left(-\frac{\sqrt{5}d}{\rho}\right)
+$$
+
+These hyperparameters are currently fixed, and configured the
 same way as in the SQP solver.
 
 We use separate GPs for each fault. At each fault, we compute one GP for the

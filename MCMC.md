@@ -119,7 +119,7 @@ independence between them.
 #### Eigen-expansion (Karhunen–Loève truncation)
 
 The GP covariance matrix $K \in \mathbb{R}^{M \times M}$ is
-computed on the mesh nodes ($M$ = number of fault DOFs). But with $\mathcal{O}(10^2)$ meshes each with $\mathcal{O}(10^3)$ triangular elements leads to an infeasible $\mathcal{O}(10^8)$ parameters to estimate. To avoid this very
+computed on the mesh nodes ($M$ = number of fault DOFs). But with $\mathcal{O}(10^2)$ meshes each with $M=\mathcal{O}(10^3)$ triangular elements leads to an infeasible $\mathcal{O}(10^5)$ parameters to estimate, using huge matrices with $\mathcal{O}(10^6)$ entries. To avoid this very
 high-dimensional inference, we use low-rank approximations of the covariance kernels $K$ of each mesh. To do this, we perform an
 eigen-decomposition
 

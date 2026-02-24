@@ -110,7 +110,7 @@ $$
 C_{5/2}(d)=\sigma^2\left(1+\frac{\sqrt{5}d}{\rho}+\frac{5d^2}{3\rho^2}\right)\exp\left(-\frac{\sqrt{5}d}{\rho}\right)
 $$
 
-for lengthscale $\rho$ and variance $\sigma^2$. The full covariance matrix $K$ is defined such that $K_{ij}=C_{5/2}(d(i,j))$ where $d$ is the Euclidean distance between the centroids of triangles $i$ and $j$.
+for lengthscale $\rho$ and variance $\sigma^2$. The lengthscale can be set by the user as either an absolute value (in km) or in units of mesh diameter, defined as the longest pairwise distance between triangle centroids on a mesh. The variance is user-defined. The full covariance matrix $K$ is defined such that $K_{ij}=C_{5/2}(d(i,j))$ where $d$ is the Euclidean distance between the centroids of triangles $i$ and $j$.
 
 We use separate GPs for each fault. At each fault, we compute one GP for the
 strike-slip component and one for the dip-slip component, and assume

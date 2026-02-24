@@ -102,11 +102,10 @@ rotation parameters: $v_\text{k,fault} = O_\text{k,fault} \theta_\text{rot}$.
 $c(s)$ is given a Gaussian process prior, encoding smoothness along the fault mesh:
 
 $$
-c(s) \sim \mathcal{GP}(0, K(s, s')),
+c(s) \sim \mathcal{GP}(0, K(s, s')).
 $$
 
-with a Matérn covariance kernel with $\nu=5/2$ and constant variance and length scale
-hyperparameters. The Matérn-5/2 covariance between two triangle elements at distance $d$ is
+This GP is discrete, taking one value for each triangle of the mesh. For $K$ we use a Matérn covariance kernel with $\nu=5/2$ and constant variance and length scale hyperparameters. The Matérn-5/2 covariance between two triangle elements at distance $d$ is
  
 $$
 C_{5/2}(d)=\sigma^2\left(1+\frac{\sqrt{5}d}{\rho}+\frac{5d^2}{3\rho^2}\right)\exp\left(-\frac{\sqrt{5}d}{\rho}\right)

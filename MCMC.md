@@ -198,6 +198,10 @@ and vice versa for an upper bound, degrading rapidly (as governed by $\sigma$) a
 
 To all other slip rates without observation-based credible intervals, we impose a student's t likelihood with $\nu=5$ to regularize towards 0.
 
+#### Mesh boundary conditions
+
+We also impose soft zero-slip boundary conditions on the meshes via a pseudo-observations of 0 slip on triangular elements on mesh boundaries. That is, as in the framework above, we add terms $\phi(x|\mu=0, \sigma)$ where $x$ is the boundary element predicted value and $\phi$ is the Normal PDF with a user-chosen $\sigma$.
+
 ## Likelihood and Posterior
 The complete likelihood is
 

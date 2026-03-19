@@ -52,3 +52,12 @@ All of these have been removed/updated in the `*mesh.json` files in the celeri r
 `"iterative_coupling_kinematic_slip_regularization_scale"`: float (>0), absolute value of minimum kinematic slip rate (to prevent coupling from blowing up at kinematic rates of zero.  @brendanjmeade Unused?)
 
 `"mesh_tde_modes_bc_weight"`: float, weight of slip rate constraints for eigenmode approach
+
+
+---
+Notes on the number of modes per mesh from @maresb:
+
+Normal SNR for signal proportion $q$ is $q/(1-q)$
+SNR for variance captured $q$ is $\sqrt{q/(1-q)}$, since signal ~ $\sqrt{q}$ and noise ~ $\sqrt{1-q}$.
+
+I'm not aware of any particular modeling guidelines for what's considered best practice here, but my general intuition is that we should be aiming for no less than ~95% (SNR 4.4) to avoid the ringing phenomena.

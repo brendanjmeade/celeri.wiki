@@ -61,3 +61,15 @@ Normal SNR for signal proportion $q$ is $q/(1-q)$
 SNR for variance captured $q$ is $\sqrt{q/(1-q)}$, since signal ~ $\sqrt{q}$ and noise ~ $\sqrt{1-q}$.
 
 I'm not aware of any particular modeling guidelines for what's considered best practice here, but my general intuition is that we should be aiming for no less than ~95% (SNR 4.4) to avoid the ringing phenomena.
+
+---
+Reading mesh files into a standalone class (list of dictionaries)
+
+```
+import celeri 
+# Read the mesh config file into MeshConfig class
+mesh_config = celeri.mesh.MeshConfig.from_file(Path('path_to_mesh_config_file.json'))
+meshes = []
+# Read each mesh from the MeshConfig class as a Mesh class 
+meshes = [celeri.mesh.Mesh.from_params(mesh_param) for mesh_param in mesh_config]
+```

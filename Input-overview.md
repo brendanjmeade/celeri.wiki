@@ -7,3 +7,13 @@
 - `*mogi.csv` (optional) defines Mogi source geometry using latitude, longitude, and depth. 
 - `*mesh_param.json` (optional) describes parameters related to meshes of triangular dislocation elements (TDEs) that can be used to represent more geometrically complex fault surfaces, such as subduction zone interfaces. The mesh parameters include references to `.msh` files, created with Gmsh, that define networks of TDEs in latitude (degrees), longitude (degrees), depth (km) space. 
 
+---
+Frequently adjusted parameters (`*config.json`)
+- _Segment slip rate damping_
+  - `segment_slip_rate_regularization_sigma`: Smaller values -> greater regularization
+  - Only applies to segments where `ss_rate_flag = 2`, `ds_rate_flag = 2`, and/or `ts_rate_flag = 2.`
+- _Prior coupling value and uncertainty_
+  - `mcmc_default_mesh_coupling_mean` (often 0.5) and `mcmc_default_mesh_coupling_sigma` (often a weak prior, 1.0)
+- _Smoothing length scale_
+  - `"mesh_default_matern_length_units": "absolute"` (meters rather than relative to fraction of mesh length scale)
+  - `mcmc_default_mesh_matern_length_scale` (value in meters,  5000 for 5 km)

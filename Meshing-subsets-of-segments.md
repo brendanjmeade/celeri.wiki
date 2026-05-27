@@ -16,12 +16,12 @@ In addition to generating the meshes, the ribbon meshing routine updates several
 
 ## Using celeri-segmesh
 1. Modify `<segment.csv>` file so that `create_ribbon_mesh = 1` for all segments that you want meshed.  Make sure that a `<config.json>` file points to this `<segment.csv>` file.
-  - Case I: `create_ribbon_mesh = 1` the bottom of the mesh is some complex representation of the base of each segment.
-  - Case II: `create_ribbon_mesh = 2` the bottom of the mesh is the same as the top of the mesh but projected down dip (generally preferred for complex fault traces).
+    - Case I: `create_ribbon_mesh = 1` the bottom of the mesh is some complex representation of the base of each segment.
+    - Case II: `create_ribbon_mesh = 2` the bottom of the mesh is the same as the top of the mesh but projected down dip (generally preferred for complex fault traces).
 2. Call `celeri-segmesh`.  For example: `celeri-segmesh <config.json> -el 2 8`.  The `-el 2 8` part sets a meshing target 2 km element spacing at the top of the mesh and 8 km at the bottom.
-  - Case I: No mesh length scale given, `celeri-segmesh <config.json>` assumes a 5 km mesh spacing target.
-  - Case I: One mesh length scale given, `celeri-segmesh <config.json> -el 2` specifies 2 km mesh spacing target across entire mesh.
-  - Case I: Two mesh length scales given, `celeri-segmesh <config.json> -el 2 8` specifies 2 km mesh spacing target across at the top of the mesh and 8 km mesh spacing target at the bottom of the mesh.
+    - Case I: No mesh length scale given, `celeri-segmesh <config.json>` assumes a 5 km mesh spacing target.
+    - Case II: One mesh length scale given, `celeri-segmesh <config.json> -el 2` specifies 2 km mesh spacing target across entire mesh.
+    - Case III: Two mesh length scales given, `celeri-segmesh <config.json> -el 2 8` specifies 2 km mesh spacing target across at the top of the mesh and 8 km mesh spacing target at the bottom of the mesh.
 3. This produces (and will overwrite) updated model files:
   - Creates `<*_segmesh.csv>`: Updated segment file with mesh flags set
   - Creates `<*_segmesh.json>`: Updated config file referencing new meshes

@@ -23,7 +23,7 @@ In addition to generating the meshes, the ribbon meshing routine updates several
     - Case II: One mesh length scale given, `celeri-segmesh <config.json> -el 2` specifies 2 km mesh spacing target across entire mesh.
     - Case III: Two mesh length scales given, `celeri-segmesh <config.json> -el 2 8` specifies 2 km mesh spacing target across at the top of the mesh and 8 km mesh spacing target at the bottom of the mesh.
 3. This produces (and will overwrite) updated model files:
-    - Creates `<*_segmesh.csv>`: Updated segment file with mesh flags set
+    - Creates `<*_segmesh.csv>`: Updated segment file with `mesh_flag`s and `mesh_file_name`s set
     - Creates `<*_segmesh.json>`: Updated config file referencing new meshes
     - Creates `<*mesh_params_segmesh.json>`: Mesh parameter file
     - Creates `<*.msh>` files in your mesh directory

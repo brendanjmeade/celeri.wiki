@@ -1,0 +1,1 @@
+- Note that segment slip rate uncertainties are currently only stored in `model.segment` and not in the `*.hdf` nor the pydantic objec though they can be recreated by the latter.

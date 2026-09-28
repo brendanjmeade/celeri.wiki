@@ -16,6 +16,7 @@
 * [[Fixing meshes]]
 
 **Running celeri**
+* [[celeri-solve]]
 * [[Workflow for resolution tests]]
 * [[MCMC]]
 
